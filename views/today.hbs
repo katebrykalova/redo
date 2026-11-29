@@ -1,0 +1,20 @@
+<h1>Today</h1>
+<p>Problems due for review today.</p>
+
+{{#if problems.length}}
+  <ul class="review-list">
+    {{#each problems}}
+      <li>
+        <span><strong>{{this.course.name}}</strong> · {{this.label}}</span>
+
+        <form action="/problems/{{this.id}}/review" method="post">
+          <button type="submit" name="result" value="got">Got it</button>
+          <button type="submit" name="result" value="missed">Missed</button>
+          <button type="submit" name="result" value="slip">Slip</button>
+        </form>
+      </li>
+    {{/each}}
+  </ul>
+{{else}}
+  <p>Nothing due today. <a href="/log">Log a session</a></p>
+{{/if}}

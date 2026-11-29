@@ -327,6 +327,51 @@ app.post('/log', async function (req, res, next) {
     next(err);
   }
 });
+/* Today page: every problem due for review today */
+app.get('/today', async function (req, res, next) {
+  try {
+    // end of today, so anything due today or earlier shows up
+    const endOfToday = new Date();
+    endOfToday.setHours(23, 59, 59, 999);
+
+    const problems = await prisma.problem.findMany({
+      where: {
+        stage: { lt: 5 },                  // not mastered yet
+        nextReview: { lte: endOfToday }    // due today or overdue
+      },
+      orderBy: { nextReview: 'asc' },
+      include: { course: true }            // so we can show the course name
+    });
+
+    res.render('today', { title: 'Today', problems: problems });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/* Review button on the Today page: record the result, then go back */
+app.post('/problems/:id/review', async function (req, res, next) {
+  try {
+    const result = req.body.result;
+
+    // Check: only accept our three results
+    if (['got', 'missed', 'slip'].includes(result) === false) {
+      return res.redirect('/today');
+    }
+
+    const problem = await prisma.problem.findUnique({
+      where: { id: Number(req.params.id) }
+    });
+    if (problem === null) {
+      return res.redirect('/today');
+    }
+
+    await recordAttempt(problem.courseId, problem.label, result);
+    res.redirect('/today');
+  } catch (err) {
+    next(err);
+  }
+});
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
