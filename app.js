@@ -235,6 +235,98 @@ app.post('/courses', async function (req, res, next) {
     next(err);
   }
 });
+
+/* ---------- Scheduling ---------- */
+
+// How many days to wait before reviewing again, for stage 1, 2, 3, 4
+// (stage 5 = mastered)
+const WAITS = [1, 3, 7, 21];
+
+// "3a, 4a, 5c" -> ["3a", "4a", "5c"]
+function splitList(text) {
+  if (!text) return [];
+  return text.split(',').map(item => item.trim()).filter(item => item !== '');
+}
+
+// today + some number of days
+function daysFromNow(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date;
+}
+
+// Save one attempt and move the problem to its next stage
+async function recordAttempt(courseId, label, result) {
+  // find the problem, or create it the first time we see it
+  let problem = await prisma.problem.findFirst({
+    where: { courseId: courseId, label: label }
+  });
+  if (problem === null) {
+    problem = await prisma.problem.create({
+      data: { courseId: courseId, label: label }
+    });
+  }
+
+  // got it -> move up one stage (max 5). missed or slip -> back to stage 1
+  let stage;
+  if (result === 'got') {
+    stage = Math.min(problem.stage + 1, 5);
+  } else {
+    stage = 1;
+  }
+
+  // stage 5 (mastered) uses the longest wait
+  const wait = stage === 5 ? WAITS[3] : WAITS[stage - 1];
+
+  await prisma.problem.update({
+    where: { id: problem.id },
+    data: { stage: stage, nextReview: daysFromNow(wait) }
+  });
+
+  await prisma.attempt.create({
+    data: { problemId: problem.id, result: result }
+  });
+}
+
+/* Log a session page: the form */
+app.get('/log', async function (req, res, next) {
+  try {
+    const courses = await prisma.course.findMany({ orderBy: { id: 'asc' } });
+    res.render('log', { title: 'Log a session', courses: courses });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/* Log a session submit: save every problem's result */
+app.post('/log', async function (req, res, next) {
+  try {
+    const courseId = Number(req.body.courseId);
+    const chapter = req.body.chapter.trim();
+
+    // Check: did they pick a course?
+    if (!courseId) {
+      return res.redirect('/log');
+    }
+
+    // e.g. chapter "Ch 4" + problem "3a" -> label "Ch 4 #3a"
+    const makeLabel = item => (chapter ? chapter + ' #' + item : item);
+
+    for (let item of splitList(req.body.got)) {
+      await recordAttempt(courseId, makeLabel(item), 'got');
+    }
+    for (let item of splitList(req.body.missed)) {
+      await recordAttempt(courseId, makeLabel(item), 'missed');
+    }
+    for (let item of splitList(req.body.slip)) {
+      await recordAttempt(courseId, makeLabel(item), 'slip');
+    }
+
+    res.redirect('/log');
+  } catch (err) {
+    next(err);
+  }
+});
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
