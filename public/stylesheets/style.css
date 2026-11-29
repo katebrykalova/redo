@@ -67,3 +67,22 @@ footer {
   color: #777;
   font-size: 14px;
 }
+
+/* ---------- REDO: mastery grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 28px);
+  gap: 6px;
+}
+
+.cell {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.stage-1 { background: #e57373; }  /* red: just missed */
+.stage-2,
+.stage-3,
+.stage-4 { background: #ffd54f; }  /* yellow: in progress */
+.stage-5 { background: #66bb6a; }  /* green: mastered */

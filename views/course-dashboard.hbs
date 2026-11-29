@@ -1,0 +1,58 @@
+<h1>{{course.name}}</h1>
+
+<!-- 1. COUNTDOWN -->
+<section class="countdown">
+  {{#if course.examDate}}
+    <p><strong>{{daysLeft}} days</strong> until the exam · <strong>{{percent}}%</strong> mastered ({{mastered}} of {{total}} problems)</p>
+  {{else}}
+    <p><strong>{{percent}}%</strong> mastered ({{mastered}} of {{total}} problems)</p>
+  {{/if}}
+</section>
+
+<!-- 2. MASTERY GRID -->
+<section>
+  <h2>Mastery grid</h2>
+  <p>Each square is one problem. Red = stage 1, yellow = stages 2–4, green = mastered.</p>
+  {{#if problems.length}}
+    <div class="grid">
+      {{#each problems}}
+        <div class="cell stage-{{this.stage}}" title="{{this.label}} (stage {{this.stage}})"></div>
+      {{/each}}
+    </div>
+  {{else}}
+    <p>No problems yet. <a href="/log">Log a session</a>.</p>
+  {{/if}}
+</section>
+
+<!-- 3. MISSES PER DAY (Chart.js) -->
+<section>
+  <h2>Misses per day</h2>
+  <canvas id="missesChart"></canvas>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<script>
+  // Data from the server
+  let days = {{{daysJSON}}};     // ["2026-11-29", "2026-11-30", ...]
+  let misses = {{{missesJSON}}}; // [3, 1, ...]
+
+  new Chart(document.getElementById('missesChart'), {
+    type: 'line',
+    data: {
+      labels: days,
+      datasets: [{
+        label: 'Missed + slips',
+        data: misses,
+        borderColor: '#2f6fde',
+        tension: 0.2
+      }]
+    },
+    options: {
+      scales: {
+        y: { beginAtZero: true, ticks: { precision: 0 } }
+      }
+    }
+  });
+</script>

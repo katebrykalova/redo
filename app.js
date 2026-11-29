@@ -372,6 +372,70 @@ app.post('/problems/:id/review', async function (req, res, next) {
     next(err);
   }
 });
+/* Course dashboard: countdown, mastery grid, and misses chart */
+app.get('/courses/:id', async function (req, res, next) {
+  try {
+    // get the course, its problems, and every attempt on each problem
+    const course = await prisma.course.findUnique({
+      where: { id: Number(req.params.id) },
+      include: {
+        problems: {
+          orderBy: { id: 'asc' },
+          include: { attempts: true }
+        }
+      }
+    });
+    if (course === null) {
+      return res.redirect('/courses');
+    }
+
+    // 1. COUNTDOWN + % MASTERED
+    const total = course.problems.length;
+    let mastered = 0;
+    for (let problem of course.problems) {
+      if (problem.stage === 5) {
+        mastered = mastered + 1;
+      }
+    }
+    const percent = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+    let daysLeft = null;
+    if (course.examDate) {
+      const msPerDay = 1000 * 60 * 60 * 24;
+      daysLeft = Math.ceil((course.examDate - new Date()) / msPerDay);
+    }
+
+    // 2. MISSES PER DAY (missed + slip), for the line chart
+    const missesByDay = {}; // e.g. { "2026-11-29": 3, "2026-11-30": 1 }
+    for (let problem of course.problems) {
+      for (let attempt of problem.attempts) {
+        const day = attempt.createdAt.toISOString().slice(0, 10); // "2026-11-29"
+        if (missesByDay[day] === undefined) {
+          missesByDay[day] = 0; // a day with only "got it" still shows as 0
+        }
+        if (attempt.result !== 'got') {
+          missesByDay[day] = missesByDay[day] + 1;
+        }
+      }
+    }
+    const days = Object.keys(missesByDay).sort();
+    const misses = days.map(day => missesByDay[day]);
+
+    res.render('course-dashboard', {
+      title: course.name,
+      course: course,
+      problems: course.problems,
+      total: total,
+      mastered: mastered,
+      percent: percent,
+      daysLeft: daysLeft,
+      daysJSON: JSON.stringify(days),     // turned into text so the <script> can use it
+      missesJSON: JSON.stringify(misses)
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
