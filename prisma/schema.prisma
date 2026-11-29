@@ -39,3 +39,32 @@ model PersonColor {
   color     Color    @relation(fields: [colorId], references: [id])
   createdAt DateTime @default(now())
 }
+
+// ---------------------------------------------------------------
+// REDO: a course has many problems, a problem has many attempts
+// ---------------------------------------------------------------
+
+model Course {
+  id       Int       @id @default(autoincrement())
+  name     String
+  examDate DateTime?
+  problems Problem[]
+}
+
+model Problem {
+  id         Int       @id @default(autoincrement())
+  label      String    // e.g. "Ch 4 #3a"
+  stage      Int       @default(1)   // 1-4 = review stages, 5 = mastered
+  nextReview DateTime  @default(now())
+  courseId   Int
+  course     Course    @relation(fields: [courseId], references: [id])
+  attempts   Attempt[]
+}
+
+model Attempt {
+  id        Int      @id @default(autoincrement())
+  result    String   // "got", "missed", or "slip"
+  createdAt DateTime @default(now())
+  problemId Int
+  problem   Problem  @relation(fields: [problemId], references: [id])
+}
