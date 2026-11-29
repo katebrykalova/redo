@@ -1,74 +1,159 @@
+/* ---------- Base ---------- */
+:root {
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --line: #e5e7eb;
+  --accent: #2f6fde;
+  --red: #e57373;
+  --yellow: #ffd54f;
+  --green: #66bb6a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  max-width: 700px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+main {
+  max-width: 760px;
   margin: 0 auto;
-  padding: 20px;
-  font: 16px Helvetica, Arial, sans-serif;
+  padding: 24px 20px;
+}
+
+h1 {
+  margin: 8px 0 16px;
+  font-size: 32px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* ---------- Header + nav ---------- */
+header {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
 }
 
 nav a {
-  margin-right: 16px;
-  color: #0066cc;
+  color: var(--ink);
+  text-decoration: none;
 }
 
+nav a:hover {
+  color: var(--accent);
+}
+
+nav a:first-child {
+  font-size: 20px;
+  margin-right: auto; /* pushes the other links to the right */
+}
+
+/* ---------- Cards ---------- */
 section {
-  margin-bottom: 40px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
 }
 
+/* ---------- Forms ---------- */
 form label {
   display: block;
-  margin-top: 12px;
+  margin-top: 14px;
+  font-weight: 600;
 }
 
 form input,
 form select {
-  padding: 6px;
+  width: 100%;
+  max-width: 400px;
+  margin-top: 4px;
+  padding: 10px;
   font-size: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
 
 button {
   display: block;
-  margin-top: 12px;
-  padding: 6px 14px;
+  margin-top: 16px;
+  padding: 10px 18px;
   font-size: 16px;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
   cursor: pointer;
 }
 
-table {
-  width: 100%;
-  border-collapse: collapse;
+button:hover {
+  opacity: 0.9;
 }
 
-th,
-td {
-  padding: 8px;
-  text-align: left;
-  border-bottom: 1px solid #ddd;
+/* ---------- Today page ---------- */
+.review-list {
+  list-style: none;
+  padding: 0;
 }
 
-td form {
-  margin: 0;
+.review-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
 }
 
-.swatch {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  vertical-align: middle;
+.review-list form {
+  display: flex;
+  gap: 8px;
 }
 
-button.delete {
+.review-list button {
   margin-top: 0;
-  color: #b00020;
+  padding: 8px 14px;
+  color: var(--ink);
 }
 
-footer {
-  margin-top: 40px;
-  color: #777;
-  font-size: 14px;
+.review-list button[value="got"]    { background: var(--green); color: #fff; }
+.review-list button[value="missed"] { background: var(--red); color: #fff; }
+.review-list button[value="slip"]   { background: var(--yellow); }
+
+/* ---------- Dashboard ---------- */
+.countdown {
+  font-size: 18px;
 }
 
-/* ---------- REDO: mastery grid ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, 28px);
@@ -81,8 +166,29 @@ footer {
   border-radius: 4px;
 }
 
-.stage-1 { background: #e57373; }  /* red: just missed */
+.stage-1 { background: var(--red); }     /* red: just missed */
 .stage-2,
 .stage-3,
-.stage-4 { background: #ffd54f; }  /* yellow: in progress */
-.stage-5 { background: #66bb6a; }  /* green: mastered */
+.stage-4 { background: var(--yellow); }  /* yellow: in progress */
+.stage-5 { background: var(--green); }   /* green: mastered */
+
+/* ---------- Footer ---------- */
+footer {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 26px;
+  }
+
+  .review-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
