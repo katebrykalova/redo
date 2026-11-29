@@ -196,7 +196,45 @@ app.post('/relational/people/:id/delete', async function (req, res, next) {
   }
 });
 
+/* ==================================================================
+   REDO
+   ================================================================== */
 
+/* Courses page: form to add a course + list of courses */
+app.get('/courses', async function (req, res, next) {
+  try {
+    const courses = await prisma.course.findMany({
+      orderBy: { id: 'asc' }
+    });
+    res.render('courses', { title: 'Courses', courses: courses });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/* Course form submit: save a course to the database */
+app.post('/courses', async function (req, res, next) {
+  try {
+    const name = req.body.name;
+    const examDate = req.body.examDate; // "2026-12-08" from the date input, or "" if left empty
+
+    // Check: did they type a course name?
+    if (name === '') {
+      return res.redirect('/courses');
+    }
+
+    await prisma.course.create({
+      data: {
+        name: name,
+        examDate: examDate ? new Date(examDate) : null // empty date -> no exam date
+      }
+    });
+
+    res.redirect('/courses');
+  } catch (err) {
+    next(err);
+  }
+});
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
   next(createError(404));
