@@ -240,21 +240,38 @@ app.get('/courses/:id', async function (req, res, next) {
       daysLeft = Math.ceil((course.examDate - new Date()) / msPerDay);
     }
 
-    // 2. MISSES PER DAY (missed + slip), for the line chart
-    const missesByDay = {}; // e.g. { "2026-11-29": 3, "2026-11-30": 1 }
+        // 2. MISSES PER WEEK (missed + slip), for the bar chart
+    // collect every attempt in this course
+    const allAttempts = [];
     for (let problem of course.problems) {
       for (let attempt of problem.attempts) {
-        const day = attempt.createdAt.toISOString().slice(0, 10); // "2026-11-29"
-        if (missesByDay[day] === undefined) {
-          missesByDay[day] = 0; // a day with only "got it" still shows as 0
+        allAttempts.push(attempt);
+      }
+    }
+
+    const weeks = [];   // ["Week 1", "Week 2", ...]
+    const misses = [];  // [13, 12, ...]
+    if (allAttempts.length > 0) {
+      // the first day anything was logged = start of week 1
+      let first = allAttempts[0].createdAt;
+      for (let attempt of allAttempts) {
+        if (attempt.createdAt < first) {
+          first = attempt.createdAt;
+        }
+      }
+
+      const msPerWeek = 1000 * 60 * 60 * 24 * 7;
+      for (let attempt of allAttempts) {
+        const week = Math.floor((attempt.createdAt - first) / msPerWeek); // 0, 1, 2...
+        while (misses.length <= week) {
+          weeks.push('Week ' + (misses.length + 1));
+          misses.push(0);
         }
         if (attempt.result !== 'got') {
-          missesByDay[day] = missesByDay[day] + 1;
+          misses[week] = misses[week] + 1;
         }
       }
     }
-    const days = Object.keys(missesByDay).sort();
-    const misses = days.map(day => missesByDay[day]);
 
     res.render('course-dashboard', {
       title: course.name,
@@ -264,7 +281,7 @@ app.get('/courses/:id', async function (req, res, next) {
       mastered: mastered,
       percent: percent,
       daysLeft: daysLeft,
-      daysJSON: JSON.stringify(days),     // turned into text so the <script> can use it
+            weeksJSON: JSON.stringify(weeks),   // turned into text so the <script> can use it
       missesJSON: JSON.stringify(misses)
     });
   } catch (err) {

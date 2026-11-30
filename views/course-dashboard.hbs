@@ -24,9 +24,10 @@
   {{/if}}
 </section>
 
-<!-- 3. MISSES PER DAY (Chart.js) -->
+<!-- 3. MISSES PER WEEK (Chart.js) -->
 <section>
-  <h2>Misses per day</h2>
+  <h2>Misses per week</h2>
+  <p>Missed problems plus careless slips. Fewer each week means it's sticking.</p>
   <canvas id="missesChart"></canvas>
 </section>
 
@@ -35,21 +36,24 @@
 
 <script>
   // Data from the server
-  let days = {{{daysJSON}}};     // ["2026-11-29", "2026-11-30", ...]
-  let misses = {{{missesJSON}}}; // [3, 1, ...]
+  let weeks = {{{weeksJSON}}};   // ["Week 1", "Week 2", ...]
+  let misses = {{{missesJSON}}}; // [13, 12, ...]
 
   new Chart(document.getElementById('missesChart'), {
-    type: 'line',
+    type: 'bar',
     data: {
-      labels: days,
+      labels: weeks,
       datasets: [{
         label: 'Missed + slips',
         data: misses,
-        borderColor: '#2f6fde',
-        tension: 0.2
+        backgroundColor: '#2f6fde',
+        borderRadius: 6
       }]
     },
     options: {
+      plugins: {
+        legend: { display: false } // the heading already says what this is
+      },
       scales: {
         y: { beginAtZero: true, ticks: { precision: 0 } }
       }
