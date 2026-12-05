@@ -1,0 +1,27 @@
+<h1>Redo</h1>
+
+<form action="/redo" method="post">
+  <label for="section">Section</label>
+  <input type="text" id="section" name="section" required>
+
+  <label for="misses">Misses</label>
+  <input type="text" id="misses" name="misses" required>
+
+  <label for="day">Redo on</label>
+  <select id="day" name="day" required>
+    <option value="">Choose a day</option>
+    {{#each days}}
+      <option value="{{this}}">{{this}}</option>
+    {{/each}}
+  </select>
+
+  <label for="pass">Pass</label>
+  <select id="pass" name="pass" required>
+    <option value="">Choose a pass</option>
+    {{#each passes}}
+      <option value="{{this}}">{{this}}</option>
+    {{/each}}
+  </select>
+
+  <button type="submit">Log</button>
+</form>

@@ -29,6 +29,9 @@ app.use(express.static(path.join(__dirname, 'public')));
 // The colors of the rainbow, in order (outside to inside)
 const COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
 
+// Redo: the days of the week, and the passes (same idea as COLORS)
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+const PASSES = ['Pass 2', 'Pass 3'];
 
 /* Home page: the form */
 app.get('/', function (req, res, next) {
@@ -196,6 +199,52 @@ app.post('/relational/people/:id/delete', async function (req, res, next) {
   }
 });
 
+/* ==================================================================
+   REDO
+   ================================================================== */
+
+/* Redo page: the form (the week and the chart come later) */
+app.get('/redo', function (req, res, next) {
+  res.render('redo', { title: 'Redo', days: DAYS, passes: PASSES });
+});
+
+/* Redo form submit: save a log to the database */
+app.post('/redo', async function (req, res, next) {
+  try {
+    const section = req.body.section;
+    const misses = req.body.misses;
+    const day = req.body.day;
+    const pass = req.body.pass;
+
+    // Check 1: did they type a section?
+    if (section === '') {
+      return res.redirect('/redo');
+    }
+
+    // Check 2: did they type their misses?
+    if (misses === '') {
+      return res.redirect('/redo');
+    }
+
+    // Check 3: did they pick one of our days?
+    if (DAYS.includes(day) === false) {
+      return res.redirect('/redo');
+    }
+
+    // Check 4: did they pick one of our passes?
+    if (PASSES.includes(pass) === false) {
+      return res.redirect('/redo');
+    }
+
+    await prisma.log.create({
+      data: { section: section, misses: misses, day: day, pass: pass }
+    });
+
+    res.redirect('/redo');
+  } catch (err) {
+    next(err);
+  }
+});
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
