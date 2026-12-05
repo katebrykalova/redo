@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 body {
   max-width: 700px;
   margin: 0 auto;
@@ -66,4 +68,44 @@ footer {
   margin-top: 40px;
   color: #777;
   font-size: 14px;
+}
+
+
+/* ---------- REDO ---------- */
+body{
+    background-color: #f5f7fb;
+    color: #1f2a44;
+    font-family: "Roboto", sans-serif;
+    max-width: 960px;
+}
+
+h1{
+    text-align: center;
+    font-size: 50px;
+}
+
+
+.week{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 10px;
+}
+
+.day{
+    border-bottom: 4px solid #1f2a44;
+}
+
+.day h2{
+    font-size: 16px;
+    text-align: center;
+}
+
+
+.book{
+    background-color: #dfe7fb;
+    border-left: 8px solid #5b7fde;
+    padding: 5px;
+    margin: 4px 0;
+    font-size: 14px;
 }
