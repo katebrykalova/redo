@@ -76,3 +76,45 @@
 
   <button type="submit">Log</button>
 </form>
+
+
+<!-- BAR CHART (Chart.js) -->
+<section>
+  <h2>Misses per pass</h2>
+  <canvas id="barChart"></canvas>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<script>
+  // Data from the server: [{ pass: 'Pass 1', count: 3 }, { pass: 'Pass 2', count: 1 }, ...]
+  let passData = {{{countsJSON}}};
+  console.log(passData);
+
+  // Split the data into two arrays for Chart.js
+  let passes = [];
+  let counts = [];
+  for (let i = 0; i < passData.length; i++) {
+    passes.push(passData[i].pass);
+    counts.push(passData[i].count);
+  }
+
+  // ----- BAR CHART -----
+  new Chart(document.getElementById('barChart'), {
+    type: 'bar',
+    data: {
+      labels: passes,
+      datasets: [{
+        label: '# of misses',
+        data: counts
+      }]
+    },
+    options: {
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { stepSize: 1 } }
+      }
+    }
+  });
+</script>

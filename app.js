@@ -31,7 +31,7 @@ const COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
 
 // Redo: the days of the week, and the passes (same idea as COLORS)
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-const PASSES = ['Pass 2', 'Pass 3'];
+const PASSES = ['Pass 1', 'Pass 2', 'Pass 3'];
 
 /* Home page: the form */
 app.get('/', function (req, res, next) {
@@ -229,6 +229,19 @@ app.get('/redo', async function (req, res, next) {
       if (log.day === 'Sunday') { sunday.push(log); }
     }
 
+
+    // count how many misses there were in each pass (same loop as counting each color)
+    const counts = [];
+    for (let pass of PASSES) {
+      let count = 0;
+      for (let log of logs) {
+        if (log.pass === pass) {
+          count = count + log.misses.split(',').length; // "3a, 4a, 5c" -> 3 misses
+        }
+      }
+      counts.push({ pass: pass, count: count });
+    }
+
     res.render('redo', {
       title: 'Redo',
       days: DAYS,
@@ -239,7 +252,8 @@ app.get('/redo', async function (req, res, next) {
       thursday: thursday,
       friday: friday,
       saturday: saturday,
-      sunday: sunday
+      sunday: sunday,
+      countsJSON: JSON.stringify(counts) // turned into text so the <script> can use it
     });
   } catch (err) {
     next(err);
