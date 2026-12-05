@@ -41,30 +41,22 @@ model PersonColor {
 }
 
 // ---------------------------------------------------------------
-// REDO: a course has many problems, a problem has many attempts
+// STUDY PLANNER: one Course has many Tasks (one-to-many)
 // ---------------------------------------------------------------
 
 model Course {
   id       Int       @id @default(autoincrement())
   name     String
   examDate DateTime?
-  problems Problem[]
+  tasks    Task[]    // all the tasks for this course (not a real column)
 }
 
-model Problem {
-  id         Int       @id @default(autoincrement())
-  label      String    // e.g. "Ch 4 #3a"
-  stage      Int       @default(1)   // 1-4 = review stages, 5 = mastered
-  nextReview DateTime  @default(now())
-  courseId   Int
-  course     Course    @relation(fields: [courseId], references: [id])
-  attempts   Attempt[]
-}
-
-model Attempt {
-  id        Int      @id @default(autoincrement())
-  result    String   // "got", "missed", or "slip"
-  createdAt DateTime @default(now())
-  problemId Int
-  problem   Problem  @relation(fields: [problemId], references: [id])
+model Task {
+  id       Int     @id @default(autoincrement())
+  title    String
+  day      String  // "Monday", "Tuesday", ... (from the dropdown)
+  type     String  // "Study" or "Exam" (from the dropdown, like color)
+  done     Boolean @default(false)
+  courseId Int     // foreign key: stores the id of a Course
+  course   Course  @relation(fields: [courseId], references: [id])
 }
