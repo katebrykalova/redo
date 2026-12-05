@@ -203,9 +203,47 @@ app.post('/relational/people/:id/delete', async function (req, res, next) {
    REDO
    ================================================================== */
 
-/* Redo page: the form (the week and the chart come later) */
-app.get('/redo', function (req, res, next) {
-  res.render('redo', { title: 'Redo', days: DAYS, passes: PASSES });
+/* Redo page: the form and the week */
+app.get('/redo', async function (req, res, next) {
+  try {
+    // get every log, newest first
+    const logs = await prisma.log.findMany({
+      orderBy: { createdAt: 'desc' }
+    });
+
+    // put each log into its day's list
+    const monday = [];
+    const tuesday = [];
+    const wednesday = [];
+    const thursday = [];
+    const friday = [];
+    const saturday = [];
+    const sunday = [];
+    for (let log of logs) {
+      if (log.day === 'Monday') { monday.push(log); }
+      if (log.day === 'Tuesday') { tuesday.push(log); }
+      if (log.day === 'Wednesday') { wednesday.push(log); }
+      if (log.day === 'Thursday') { thursday.push(log); }
+      if (log.day === 'Friday') { friday.push(log); }
+      if (log.day === 'Saturday') { saturday.push(log); }
+      if (log.day === 'Sunday') { sunday.push(log); }
+    }
+
+    res.render('redo', {
+      title: 'Redo',
+      days: DAYS,
+      passes: PASSES,
+      monday: monday,
+      tuesday: tuesday,
+      wednesday: wednesday,
+      thursday: thursday,
+      friday: friday,
+      saturday: saturday,
+      sunday: sunday
+    });
+  } catch (err) {
+    next(err);
+  }
 });
 
 /* Redo form submit: save a log to the database */

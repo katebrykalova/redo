@@ -1,5 +1,56 @@
 <h1>Redo</h1>
 
+<section class="week">
+  <div class="day">
+    <h2>Monday</h2>
+    {{#each monday}}
+      <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+    {{/each}}
+  </div>
+
+  <div class="day">
+    <h2>Tuesday</h2>
+    {{#each tuesday}}
+      <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+    {{/each}}
+  </div>
+
+  <div class="day">
+    <h2>Wednesday</h2>
+    {{#each wednesday}}
+      <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+    {{/each}}
+  </div>
+
+  <div class="day">
+    <h2>Thursday</h2>
+    {{#each thursday}}
+      <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+    {{/each}}
+  </div>
+
+  <div class="day">
+    <h2>Friday</h2>
+    {{#each friday}}
+      <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+    {{/each}}
+  </div>
+
+  <div class="day">
+    <h2>Saturday</h2>
+    {{#each saturday}}
+      <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+    {{/each}}
+  </div>
+
+  <div class="day">
+    <h2>Sunday</h2>
+    {{#each sunday}}
+      <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+    {{/each}}
+  </div>
+</section>
+
 <form action="/redo" method="post">
   <label for="section">Section</label>
   <input type="text" id="section" name="section" required>
