@@ -96,9 +96,11 @@ h1{
     border-bottom: 4px solid #1f2a44;
 }
 
-.day h2{
-    font-size: 16px;
-    text-align: center;
+.shelf{
+    display: grid;
+    align-content: end;
+    min-height: 150px;
+    border-bottom: 4px solid #1f2a44;
 }
 
 
@@ -108,4 +110,9 @@ h1{
     padding: 5px;
     margin: 4px 0;
     font-size: 14px;
+}
+
+.day h2{
+    font-size: 16px;
+    text-align: center;
 }
