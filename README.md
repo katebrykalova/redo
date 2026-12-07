@@ -1,7 +1,8 @@
 # Redo
 
-**Live site:** https://redo-5nrc.onrender.com
-**Video:** VIDEO_LINK_HERE
+Live site: https://redo-5nrc.onrender.com
+
+Video: https://drive.google.com/file/d/1fXw2NwHbVzR-cQFUzcsISjHUbWSeZHom/view?usp=sharing
 
 Redo is a study tracker for STEM courses that builds active recall and spaced repetition into how you do practice problems.
 
@@ -36,11 +37,30 @@ I started from the FF-Express-Supabase example and kept its structure on purpose
 | `count = count + 1` | `count = count + log.misses.split(',').length` (counts each miss, not each log) |
 | Chart.js bar chart with `countsJSON` | Same chart, misses per pass |
 
-**What I added:**
-- Sorting logs into 7 day lists so the page can show a week.
-- Counting individual misses by splitting the text at commas.
-- CSS grid for the week, "shelves" with a bottom border, and log "books" with a left border.
-- A mobile layout (2 columns) using `media` stylesheet links and `mobile.css` with `@import`, the same way I did it in my midterm.
+## Code explanation
+
+app.js
+Instead of the COLORS list, I made two lists, DAYS and PASSES. They fill my dropdowns, check the form and count misses for the chart. I also made 7 empty lists, one for each day, and a loop puts each log in the list for its day, so it shows up under the right day. I used the example's counting loop to count misses in each pass, but instead of adding 1, I used split(',').length, so "3a, 4a, 5c" counts as 3 misses. The form route saves a new log to the database, same as example's form route.
+
+schema.prisma
+I added a Log table based on the example's Person table. It saves the section, the misses, the day to redo it, and the pass.
+
+layout.hbs
+I added a second stylesheet for phones. 
+
+header.hbs and footer.hbs
+I changed the links and text to fit my project.
+
+redo.hbs
+This is my one page, it shows how it works, the week with each day's logs, the form, and the chart. The chart is the example's Chart.js code with my labels and color.
+
+style.css
+I added to the original style and added my colors and font, a 7 column grid for the week, "shelves", and the logs styled like books.
+
+mobile.css
+On phones, the week changes to 2 columns and the chart fits the screen.
+
+
 
 ## Design choices
 
@@ -51,7 +71,7 @@ I started from the FF-Express-Supabase example and kept its structure on purpose
 
 ## How I used AI
 
-I used Claude to help plan the idea, debug errors (like running `npx prisma generate` after migrations), and I went through each part so I understand and can explain it.
+I used Claude to help plan the idea, figure out the loops (sorting logs into days and counting misses with split), set up the Log table in the database, style the week as shelves and books, and fix errors (like running npx prisma generate after migrations).
 
 ## Run it locally
 
