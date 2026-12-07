@@ -116,3 +116,21 @@ h1{
     font-size: 16px;
     text-align: center;
 }
+
+
+.intro{
+    text-align: center;
+    font-size: 18px;
+}
+
+.highlight{
+    border: 2px solid #1f2a44;
+    padding: 10px 20px;
+    margin-top: 40px;
+    background-color: #ffffff;
+}
+
+.chart{
+    width: 850px;
+    margin: 0 auto;
+}

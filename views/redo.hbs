@@ -1,11 +1,23 @@
 <h1>Redo</h1>
 
+<p class="intro"><strong>Research on learning is consistent:</strong> active recall and spaced repetition beat rereading.</p>
+
+<section class="highlight">
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Pass 1:</strong> Do a set of problems. Log the ones you missed.</li>
+    <li><strong>Pass 2:</strong> Redo those the next day, no notes. Log what you still miss.</li>
+    <li><strong>Pass 3:</strong> Redo them a week later.</li>
+  </ol>
+</section>
+
+<h2>To do this week:</h2>
 <section class="week">
   <div class="day">
     <h2>Monday</h2>
     <div class="shelf">
       {{#each monday}}
-        <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+          <p class="book">{{this.section}}: {{this.misses}}</p>
       {{/each}}
     </div>
   </div>
@@ -14,7 +26,7 @@
     <h2>Tuesday</h2>
     <div class="shelf">
       {{#each tuesday}}
-        <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+        <p class="book">{{this.section}}: {{this.misses}} </p>
       {{/each}}
     </div>
   </div>
@@ -23,7 +35,7 @@
     <h2>Wednesday</h2>
     <div class="shelf">
       {{#each wednesday}}
-        <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+        <p class="book">{{this.section}}: {{this.misses}} </p>
       {{/each}}
     </div>
   </div>
@@ -32,7 +44,7 @@
     <h2>Thursday</h2>
     <div class="shelf">
       {{#each thursday}}
-        <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+        <p class="book">{{this.section}}: {{this.misses}} </p>
       {{/each}}
     </div>
   </div>
@@ -41,7 +53,7 @@
     <h2>Friday</h2>
     <div class="shelf">
       {{#each friday}}
-        <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+        <p class="book">{{this.section}}: {{this.misses}} </p>
       {{/each}}
     </div>
   </div>
@@ -50,7 +62,7 @@
     <h2>Saturday</h2>
     <div class="shelf">
       {{#each saturday}}
-        <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+        <p class="book">{{this.section}}: {{this.misses}} </p>
       {{/each}}
     </div>
   </div>
@@ -59,12 +71,14 @@
     <h2>Sunday</h2>
     <div class="shelf">
       {{#each sunday}}
-        <p class="book">{{this.section}}: {{this.misses}} ({{this.pass}})</p>
+        <p class="book">{{this.section}}: {{this.misses}} </p>
       {{/each}}
     </div>
   </div>
 </section>
 
+<section class="highlight">
+<h2>Log a study session</h2>
 <form action="/redo" method="post">
   <label for="section">Section</label>
   <input type="text" id="section" name="section" required>
@@ -80,7 +94,7 @@
     {{/each}}
   </select>
 
-  <label for="pass">Pass</label>
+  <label for="pass">Which pass did you just finish?</label>
   <select id="pass" name="pass" required>
     <option value="">Choose a pass</option>
     {{#each passes}}
@@ -90,11 +104,13 @@
 
   <button type="submit">Log</button>
 </form>
+</section>
 
 
 <!-- BAR CHART (Chart.js) -->
-<section>
-  <h2>Misses per pass</h2>
+<section class="chart">
+  <h2>Watch your misses drop</h2>
+  <p>Each bar counts the questions you missed on that pass. Fewer misses means it's sticking.</p>
   <canvas id="barChart"></canvas>
 </section>
 
